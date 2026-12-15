@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keripik Pisang & Tahu Krispy Aneka Rasa | Situbondo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --kuning-muda:#FFF9C4;
+  --kuning:#FFD54F;
+  --kuning-tua:#FFC107;
+  --oranye:#FF9800;
+  --coklat:#6D4C41;
+  --teks:#3E2723;
+  --putih:#fff;
+  --abu:#795548;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:var(--teks);background:var(--putih);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Fredoka',sans-serif}
+img{max-width:100%}
+
+/* ===== ICON IMAGES ===== */
+.icon{display:inline-block;vertical-align:middle}
+.icon-sm{width:20px;height:20px}
+.icon-md{width:32px;height:32px}
+.icon-lg{width:48px;height:48px}
+.icon-xl{width:80px;height:80px}
+
+/* ===== NAVBAR ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(255,193,7,.25);
+  padding:14px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Fredoka';font-weight:700;font-size:1.45rem;color:var(--oranye)}
+.logo-img{width:40px;height:40px}
+.nav-links{display:flex;gap:26px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--teks);font-weight:500;font-size:.95rem;position:relative;transition:.3s}
+.nav-links a:hover{color:var(--oranye)}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--oranye);transition:.3s}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:14px}
+.cart-btn{position:relative;background:var(--kuning-tua);border:none;width:44px;height:44px;border-radius:50%;
+  cursor:pointer;transition:.3s;box-shadow:0 4px 12px rgba(255,193,7,.4);display:flex;align-items:center;justify-content:center}
+.cart-btn:hover{transform:translateY(-2px);background:var(--oranye)}
+.cart-btn img{width:24px;height:24px}
+.cart-count{position:absolute;top:-4px;right:-4px;background:#E53935;color:#fff;font-size:.7rem;
+  min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600}
+.menu-toggle{display:none;font-size:1.7rem;color:var(--oranye);cursor:pointer;background:none;border:none}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;align-items:center;gap:40px;padding:120px 5% 60px;
+  background:linear-gradient(135deg,var(--kuning-muda) 0%,var(--kuning) 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:200px;height:200px;opacity:.12;top:8%;right:-40px;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">🍌</text></svg>') no-repeat center;background-size:contain;transform:rotate(-20deg)}
+.hero::after{content:'';position:absolute;width:150px;height:150px;opacity:.12;bottom:5%;left:-30px;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">🧀</text></svg>') no-repeat center;background-size:contain;transform:rotate(15deg)}
+.hero-content{flex:1;max-width:620px;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--putih);color:var(--oranye);padding:8px 20px;border-radius:50px;
+  font-weight:600;font-size:.85rem;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.badge img{width:20px;height:20px}
+.hero h1{font-size:3.3rem;line-height:1.15;color:var(--coklat);margin-bottom:18px}
+.hero h1 span{color:var(--oranye)}
+.hero p{font-size:1.05rem;line-height:1.8;margin-bottom:28px;color:#4E342E}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:14px 30px;border:none;border-radius:50px;font-family:'Poppins';font-weight:600;font-size:.98rem;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.3s}
+.btn img{width:20px;height:20px}
+.btn-primary{background:var(--oranye);color:#fff;box-shadow:0 8px 20px rgba(255,152,0,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(255,152,0,.5)}
+.btn-outline{background:var(--putih);color:var(--oranye);border:2px solid var(--oranye)}
+.btn-outline:hover{background:var(--oranye);color:#fff}
+.hero-visual{flex:1;display:flex;justify-content:center;align-items:center;z-index:2}
+.circle{width:390px;height:390px;background:var(--putih);border-radius:50%;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;box-shadow:0 20px 60px rgba(255,152,0,.3);animation:float 3.5s ease-in-out infinite;overflow:hidden;gap:10px}
+.circle img{object-fit:contain}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+/* ===== STRIP ===== */
+.strip{background:var(--oranye);color:#fff;padding:22px 5%;display:flex;justify-content:center;gap:50px;flex-wrap:wrap;text-align:center}
+.strip div{font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.strip img{width:24px;height:24px}
+
+/* ===== SECTION ===== */
+.section{padding:80px 5%}
+.section-title{text-align:center;max-width:700px;margin:0 auto 50px}
+.section-title h2{font-size:2.4rem;color:var(--coklat)}
+.line{width:80px;height:4px;background:var(--oranye);border-radius:2px;margin:14px auto}
+.section-title p{color:var(--abu);line-height:1.7}
+
+/* ===== ABOUT ===== */
+.about-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center}
+.about-img{background:linear-gradient(135deg,var(--kuning),var(--oranye));border-radius:30px;padding:45px;
+  text-align:center;box-shadow:0 20px 50px rgba(255,193,7,.35);display:flex;justify-content:center;align-items:center;gap:20px}
+.about-img img{width:120px;height:120px;object-fit:contain}
+.about-text h3{font-size:1.8rem;color:var(--coklat);margin-bottom:16px}
+.about-text p{line-height:1.85;color:#5D4037;margin-bottom:14px}
+.vm{display:grid;gap:14px;margin-top:22px}
+.vm-card{background:var(--kuning-muda);border-left:5px solid var(--oranye);padding:16px 20px;border-radius:12px}
+.vm-card h4{color:var(--oranye);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.vm-card h4 img{width:24px;height:24px}
+.vm-card p{margin:0;font-size:.92rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.stat{background:var(--kuning-muda);border-radius:15px;padding:18px 10px;text-align:center}
+.stat h4{font-size:1.6rem;color:var(--oranye)}
+.stat p{font-size:.8rem;margin:0;color:var(--abu)}
+
+/* ===== PRODUK ===== */
+.produk{background:linear-gradient(180deg,var(--kuning-muda),var(--putih))}
+.tabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:38px}
+.tab{padding:10px 26px;border-radius:50px;border:2px solid var(--kuning-tua);background:#fff;color:var(--coklat);
+  font-family:'Poppins';font-weight:600;font-size:.9rem;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:8px}
+.tab img{width:20px;height:20px}
+.tab.active,.tab:hover{background:var(--kuning-tua);color:#fff;border-color:var(--kuning-tua)}
+.grid-produk{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.card{background:#fff;border-radius:24px;padding:22px 18px;text-align:center;border:2px solid transparent;
+  box-shadow:0 10px 28px rgba(255,193,7,.18);transition:.35s;position:relative;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);border-color:var(--oranye);box-shadow:0 18px 38px rgba(255,193,7,.32)}
+.tag{position:absolute;top:14px;left:14px;background:var(--kuning-muda);color:var(--oranye);
+  font-size:.68rem;font-weight:700;padding:5px 12px;border-radius:50px;letter-spacing:.5px;z-index:2}
+
+.card .img-wrap{
+  width:100%;height:160px;border-radius:18px;overflow:hidden;margin-bottom:12px;
+  background:linear-gradient(135deg,var(--kuning-muda),#FFE082);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.card .img-wrap img{
+  width:100%;height:100%;object-fit:cover;transition:transform .4s;
+}
+.card:hover .img-wrap img{transform:scale(1.08)}
+
+.card h3{font-size:1.1rem;color:var(--coklat);margin-bottom:8px}
+.card .desc{font-size:.82rem;color:var(--abu);line-height:1.6;flex:1;margin-bottom:14px}
+.harga{font-family:'Fredoka';font-size:1.35rem;font-weight:700;color:var(--oranye);margin-bottom:14px}
+.harga small{font-family:'Poppins';font-size:.72rem;color:var(--abu);font-weight:400;display:block}
+.add{background:var(--kuning-tua);color:#fff;border:none;padding:11px;border-radius:50px;font-family:'Poppins';
+  font-weight:600;font-size:.88rem;cursor:pointer;transition:.3s;width:100%}
+.add:hover{background:var(--oranye)}
+
+/* ===== KEUNGGULAN ===== */
+.grid-fitur{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.fitur{background:var(--kuning-muda);border-radius:20px;padding:30px 22px;text-align:center;transition:.3s}
+.fitur:hover{background:var(--kuning);transform:scale(1.03)}
+.fitur img{width:64px;height:64px;margin-bottom:12px;object-fit:contain}
+.fitur h4{color:var(--coklat);margin-bottom:8px;font-size:1.1rem}
+.fitur p{font-size:.88rem;color:#5D4037;line-height:1.65}
+
+/* ===== CARA PESAN ===== */
+.langkah{background:var(--kuning-muda)}
+.grid-langkah{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px}
+.step{background:#fff;border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 8px 22px rgba(255,193,7,.15)}
+.step .num{width:46px;height:46px;margin:0 auto 14px;background:var(--oranye);color:#fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:'Fredoka';font-size:1.3rem;font-weight:700}
+.step h4{color:var(--coklat);margin-bottom:8px;font-size:1.05rem}
+.step p{font-size:.86rem;color:var(--abu);line-height:1.65}
+
+/* ===== CTA ===== */
+.cta{background:linear-gradient(135deg,var(--kuning),var(--oranye));text-align:center;padding:80px 5%;position:relative;overflow:hidden}
+.cta::before,.cta::after{content:'';position:absolute;width:150px;height:150px;opacity:.15}
+.cta::before{left:-30px;top:15%;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">🍌</text></svg>') no-repeat center;background-size:contain;transform:rotate(25deg)}
+.cta::after{right:-20px;bottom:10%;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="80" font-size="80">🧀</text></svg>') no-repeat center;background-size:contain;transform:rotate(-20deg)}
+.cta h2{color:#fff;font-size:2.4rem;margin-bottom:14px;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px}
+.cta h2 img{width:48px;height:48px}
+.cta p{color:#fff;font-size:1.05rem;margin-bottom:28px;position:relative;z-index:2}
+.cta .btn{background:#fff;color:var(--oranye);position:relative;z-index:2;font-size:1.05rem;padding:16px 38px}
+.cta .btn:hover{background:var(--coklat);color:#fff;transform:translateY(-3px)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--coklat);color:#fff;padding:55px 5% 20px}
+.foot{max-width:1200px;margin:0 auto 30px;display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:36px}
+.foot h4{color:var(--kuning);margin-bottom:14px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
+.foot h4 img{width:24px;height:24px}
+.foot p,.foot a{color:#FFECB3;font-size:.9rem;line-height:1.9;text-decoration:none;display:flex;align-items:center;gap:8px}
+.foot p img,.foot a img{width:18px;height:18px}
+.foot a:hover{color:var(--kuning)}
+.sosmed{display:flex;gap:12px;margin-top:14px}
+.sosmed a{width:40px;height:40px;background:var(--oranye);border-radius:50%;display:flex;align-items:center;
+  justify-content:center;transition:.3s}
+.sosmed a img{width:20px;height:20px}
+.sosmed a:hover{background:var(--kuning);transform:translateY(-3px)}
+.copy{text-align:center;border-top:1px solid rgba(255,255,255,.15);padding-top:20px;font-size:.85rem;color:#FFECB3}
+
+/* ===== KERANJANG ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.3s;z-index:1100}
+.overlay.show{opacity:1;visibility:visible}
+.cart-panel{position:fixed;top:0;right:-420px;width:400px;max-width:90vw;height:100%;background:#fff;z-index:1200;
+  display:flex;flex-direction:column;transition:.4s;box-shadow:-6px 0 30px rgba(0,0,0,.15)}
+.cart-panel.show{right:0}
+.cart-head{background:var(--kuning-tua);color:#fff;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.cart-head h3{font-size:1.2rem;display:flex;align-items:center;gap:8px}
+.cart-head h3 img{width:28px;height:28px}
+.close{background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+.cart-body{flex:1;overflow-y:auto;padding:20px}
+.empty{text-align:center;color:var(--abu);padding:50px 20px;font-size:.92rem}
+.empty img{width:80px;height:80px;margin-bottom:12px;opacity:.5}
+
+.item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--kuning-muda);margin-bottom:12px}
+.item .ie{width:50px;height:50px;border-radius:12px;overflow:hidden;flex-shrink:0;background:#FFE082}
+.item .ie img{width:100%;height:100%;object-fit:cover}
+.item .info{flex:1}
+.item .info h5{font-family:'Poppins';font-size:.85rem;color:var(--coklat);margin-bottom:3px}
+.item .info p{font-size:.8rem;color:var(--oranye);font-weight:600}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border:none;border-radius:50%;background:var(--kuning-tua);color:#fff;
+  font-weight:700;cursor:pointer;font-size:.9rem}
+.qty button:hover{background:var(--oranye)}
+.qty span{min-width:20px;text-align:center;font-weight:600;font-size:.9rem}
+.cart-foot{padding:20px;border-top:2px solid var(--kuning-muda)}
+.total{display:flex;justify-content:space-between;font-family:'Fredoka';font-size:1.2rem;color:var(--coklat);margin-bottom:14px}
+.total b{color:var(--oranye)}
+.checkout{width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:50px;
+  font-family:'Poppins';font-weight:600;font-size:.95rem;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.checkout img{width:20px;height:20px}
+.checkout:hover{background:#1DA851}
+.cart-note{font-size:.75rem;color:var(--abu);text-align:center;margin-top:10px}
+
+/* ===== FLOAT WA & TOAST ===== */
+.wa{position:fixed;bottom:26px;right:26px;width:58px;height:58px;background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  box-shadow:0 8px 24px rgba(37,211,102,.45);z-index:900;animation:pulse 2s infinite}
+.wa img{width:32px;height:32px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,120px);background:var(--coklat);color:#fff;
+  padding:14px 26px;border-radius:50px;font-size:.9rem;z-index:1300;transition:.4s;box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:8px}
+.toast img{width:20px;height:20px}
+.toast.show{transform:translate(-50%,0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:960px){
+  .hero{flex-direction:column;text-align:center;padding-top:110px}
+  .hero-buttons{justify-content:center}
+  .circle{width:270px;height:270px}
+  .circle img{width:100px;height:100px}
+  .about-grid,.tbl-grid,.foot{grid-template-columns:1fr}
+  .nav-links{position:fixed;top:70px;right:-100%;width:72%;height:100vh;background:#fff;flex-direction:column;
+    align-items:flex-start;padding:36px;gap:22px;box-shadow:-5px 0 25px rgba(0,0,0,.1);transition:.4s}
+  .nav-links.active{right:0}
+  .menu-toggle{display:block}
+}
+@media(max-width:560px){
+  .hero h1{font-size:2rem}
+  .section-title h2,.cta h2{font-size:1.7rem}
+  .stats{grid-template-columns:1fr 1fr}
+  .strip{gap:16px;flex-direction:column}
+  .grid-produk{grid-template-columns:1fr 1fr;gap:14px}
+  .card{padding:16px 10px}.card h3{font-size:.95rem}
+  .card .img-wrap{height:120px}
+  .card .desc{font-size:.76rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🍌</text></svg>" alt="Logo" class="logo-img">
+    Pisang &amp; Tahu Krispy
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Beranda</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#keunggulan">Keunggulan</a></li>
+    <li><a href="#pesan">Cara Pesan</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="bukaCart()">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z'/></svg>" alt="Cart">
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="badge">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>" alt="Star">
+      Usaha Kreatif Khas Situbondo
+    </div>
+    <h1>Keripik Pisang &amp; <span>Tahu Krispy</span> Aneka Rasa</h1>
+    <p>Camilan renyah berbahan pisang dan tahu pilihan dengan <strong>5 varian rasa</strong>: original, cokelat, balado, keju, dan jagung bakar. Diproduksi higienis, dikemas praktis, dan dijual dengan harga terjangkau — <strong>mulai Rp10.000</strong> per kemasan!</p>
+    <div class="hero-buttons">
+      <a href="#produk" class="btn btn-primary">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z'/></svg>" alt="Cart">
+        Belanja Sekarang
+      </a>
+      <a href="#tentang" class="btn btn-outline">Tentang Usaha</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="circle">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🍌</text></svg>" alt="Banana" style="width:150px;height:150px">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🧀</text></svg>" alt="Cheese" style="width:100px;height:100px">
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/></svg>" alt="Check">
+    Bahan Baku Pilihan
+  </div>
+  <div>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>" alt="Clean">
+    Proses Higienis
+  </div>
+  <div>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z'/></svg>" alt="Price">
+    Harga Rp10.000 / kemasan
+  </div>
+  <div>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z'/></svg>" alt="Delivery">
+    Pesan via WhatsApp
+  </div>
+  <div>
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z'/></svg>" alt="Package">
+    Pre-Order &amp; Partai Besar
+  </div>
+</div>
+
+<!-- TENTANG -->
+<section class="section" id="tentang">
+  <div class="section-title">
+    <h2>Tentang Usaha Kami</h2>
+    <div class="line"></div>
+    <p>Inovasi produk olahan pisang dan tahu sebagai peluang usaha kreatif dan bernilai ekonomis di Situbondo</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🍌</text></svg>" alt="Banana">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🧀</text></svg>" alt="Cheese">
+    </div>
+    <div class="about-text">
+      <h3>Dari Bahan Sederhana, Jadi Camilan Bernilai Ekonomi</h3>
+      <p><strong>Keripik Pisang &amp; Tahu Krispy Aneka Rasa</strong> adalah usaha makanan ringan skala kecil yang dikembangkan di Kabupaten Situbondo. Kami mengolah pisang dan tahu menjadi camilan renyah dengan bumbu pilihan dan kemasan yang menarik.</p>
+      <p>Target pasar kami adalah pelajar, mahasiswa, keluarga, dan masyarakat umum. Pemasaran dilakukan melalui penjualan langsung, WhatsApp, media sosial, bazar kewirausahaan, serta kerja sama dengan warung dan kantin.</p>
+      <div class="vm">
+        <div class="vm-card">
+          <h4>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><circle cx='12' cy='12' r='10'/><path fill='white' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>" alt="Target">
+            Visi
+          </h4>
+          <p>Menjadi usaha makanan ringan keripik pisang dan tahu krispy aneka rasa yang berkualitas, terjangkau, inovatif, dan dikenal masyarakat Situbondo serta wilayah sekitarnya.</p>
+        </div>
+        <div class="vm-card">
+          <h4>
+            <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><path d='M2.01 21L23 12 2.01 3 2 10l15 2-15 2z'/></svg>" alt="Rocket">
+            Misi
+          </h4>
+          <p>Menghasilkan produk renyah dengan cita rasa konsisten, menjaga kebersihan produksi, menetapkan harga sesuai daya beli, memakai kemasan praktis &amp; menarik, serta memanfaatkan media sosial untuk memperluas penjualan.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><h4>2</h4><p>Lini Produk</p></div>
+        <div class="stat"><h4>5</h4><p>Varian Rasa</p></div>
+        <div class="stat"><h4>10K</h4><p>Harga Jual</p></div>
+        <div class="stat"><h4>100%</h4><p>Bahan Layak</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section class="section produk" id="produk">
+  <div class="section-title">
+    <h2>Produk &amp; Varian Rasa</h2>
+    <div class="line"></div>
+    <p>Pilih camilan favoritmu, masukkan ke keranjang, lalu checkout langsung ke WhatsApp!</p>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-kat="semua">Semua Produk</button>
+    <button class="tab" data-kat="pisang">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🍌</text></svg>" alt="Banana">
+      Keripik Pisang
+    </button>
+    <button class="tab" data-kat="tahu">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🧀</text></svg>" alt="Cheese">
+      Tahu Krispy
+    </button>
+  </div>
+  <div class="grid-produk" id="gridProduk"></div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="section" id="keunggulan">
+  <div class="section-title">
+    <h2>Kenapa Memilih Kami?</h2>
+    <div class="line"></div>
+    <p>Keunggulan produk yang menjadi nilai tawar kami kepada konsumen</p>
+  </div>
+  <div class="grid-fitur">
+    <div class="fitur">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/></svg>" alt="Star">
+      <h4>Banyak Pilihan Rasa</h4>
+      <p>Original, cokelat, balado, keju, dan jagung bakar — cocok untuk selera yang berbeda-beda.</p>
+    </div>
+    <div class="fitur">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>" alt="Quality">
+      <h4>Renyah &amp; Konsisten</h4>
+      <p>Irisan seragam, digoreng tepat, dan bumbu ditakar agar rasa selalu sama.</p>
+    </div>
+    <div class="fitur">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/></svg>" alt="Hygiene">
+      <h4>Higienis &amp; Aman</h4>
+      <p>Bahan baku layak, alat bersih, dan produk didinginkan sebelum dikemas.</p>
+    </div>
+    <div class="fitur">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><path d='M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z'/></svg>" alt="Price">
+      <h4>Harga Terjangkau</h4>
+      <p>Rp10.000 per kemasan, ramah kantong pelajar dan mahasiswa.</p>
+    </div>
+    <div class="fitur">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><path d='M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z'/></svg>" alt="Package">
+      <h4>Kemasan Praktis</h4>
+      <p>Kemasan berlabel rapi, mudah dibawa, dan menjaga kerenyahan produk.</p>
+    </div>
+    <div class="fitur">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9800'><path d='M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z'/></svg>" alt="Chat">
+      <h4>Pelayanan Responsif</h4>
+      <p>Pemesanan mudah via WhatsApp, menerima kritik, saran, dan pre-order.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARA PESAN -->
+<section class="section langkah" id="pesan">
+  <div class="section-title">
+    <h2>Cara Pemesanan</h2>
+    <div class="line"></div>
+    <p>Mudah, cepat, dan bisa pre-order untuk jumlah besar</p>
+  </div>
+  <div class="grid-langkah">
+    <div class="step"><div class="num">1</div><h4>Pilih Produk</h4><p>Tentukan varian keripik pisang atau tahu krispy favoritmu.</p></div>
+    <div class="step"><div class="num">2</div><h4>Masukkan Keranjang</h4><p>Atur jumlah kemasan sesuai kebutuhan, total otomatis dihitung.</p></div>
+    <div class="step"><div class="num">3</div><h4>Checkout WhatsApp</h4><p>Klik checkout, daftar pesanan langsung terkirim ke WhatsApp kami.</p></div>
+    <div class="step"><div class="num">4</div><h4>Bayar &amp; Terima</h4><p>Konfirmasi pembayaran, pesanan diantar atau diambil di lokasi.</p></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>
+    Yuk, Cobain Renyahnya!
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🍌</text></svg>" alt="Banana">
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🧀</text></svg>" alt="Cheese">
+  </h2>
+  <p>Ready stock &amp; menerima pre-order untuk acara, kantin, warung, dan oleh-oleh.</p>
+  <a href="#" class="btn" onclick="chatLangsung(event)">
+    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2325D366'><path d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/></svg>" alt="WhatsApp">
+    Pesan via WhatsApp Sekarang
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot">
+    <div>
+      <h4>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🍌</text></svg>" alt="Banana">
+        Pisang &amp; Tahu Krispy
+      </h4>
+      <p>Usaha makanan ringan aneka rasa dari Kabupaten Situbondo. Camilan renyah, higienis, dan terjangkau untuk menemani aktivitas harianmu.</p>
+      <div class="sosmed">
+        <a href="#" title="Instagram">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'/></svg>" alt="Instagram">
+        </a>
+        <a href="#" title="Facebook">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'/></svg>" alt="Facebook">
+        </a>
+        <a href="#" title="WhatsApp">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/></svg>" alt="WhatsApp">
+        </a>
+        <a href="#" title="TikTok">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'/></svg>" alt="TikTok">
+        </a>
+      </div>
+    </div>
+    <div>
+      <h4>Menu</h4>
+      <a href="#home">Beranda</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#produk">Produk</a>
+    </div>
+    <div>
+      <h4>Produk</h4>
+      <a href="#produk">Keripik Pisang Original</a>
+      <a href="#produk">Keripik Pisang Cokelat</a>
+      <a href="#produk">Tahu Krispy Balado</a>
+      <a href="#produk">Tahu Krispy Jagung Bakar</a>
+    </div>
+    <div>
+      <h4>Kontak</h4>
+      <p>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFECB3'><path d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/></svg>" alt="Location">
+        Kabupaten Situbondo, Jawa Timur
+      </p>
+      <p>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFECB3'><path d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/></svg>" alt="Phone">
+        083843433453
+      </p>
+      <p>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFECB3'><path d='M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z'/></svg>" alt="Email">
+        pisangtahukrispy@email.com
+      </p>
+      <p>
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFECB3'><path d='M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z'/></svg>" alt="Clock">
+        Senin – Sabtu, 08.00 – 17.00
+      </p>
+    </div>
+  </div>
+  <div class="copy">© 2026 Keripik Pisang &amp; Tahu Krispy Aneka Rasa — Nur Aisah (20240201139) | Pendidikan Teknologi Informasi, Universitas Bhakti PGRI Situbondo</div>
+</footer>
+
+<!-- KERANJANG -->
+<div class="overlay" id="overlay" onclick="tutupCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h3>
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z'/></svg>" alt="Cart">
+      Keranjang Belanja
+    </h3>
+    <button class="close" onclick="tutupCart()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot">
+    <div class="total"><span>Total</span><b id="cartTotal">Rp0</b></div>
+    <button class="checkout" onclick="checkout()">
+      <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/></svg>" alt="WhatsApp">
+      Checkout via WhatsApp
+    </button>
+    <p class="cart-note">Ongkir &amp; pembayaran dikonfirmasi lewat WhatsApp</p>
+  </div>
+</div>
+
+<a href="#" class="wa" onclick="chatLangsung(event)" title="Chat WhatsApp">
+  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z'/></svg>" alt="WhatsApp">
+</a>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ====== KONFIGURASI ====== */
+const NO_WA = "6283843433453";
+
+/* ====== DATA PRODUK DENGAN GAMBAR ====== */
+const produk = [
+  {
+    id:1, kat:"pisang", tag:"PISANG",
+    nama:"Keripik Pisang Original",
+    desc:"Gurih rasa asli pisang, renyah klasik yang selalu jadi favorit.",
+    harga:10000,
+    img:"image/original.png.jpg"
+  },
+  {
+    id:2, kat:"pisang", tag:"PISANG",
+    nama:"Keripik Pisang Cokelat",
+    desc:"Balutan cokelat manis menyatu dengan renyahnya keripik pisang.",
+    harga:10000,
+    img:"image/coklat.jpg"
+  },
+  {
+    id:3, kat:"pisang", tag:"PISANG",
+    nama:"Keripik Pisang Balado",
+    desc:"Pedas gurih menggugah selera, cocok untuk pecinta rasa kuat.",
+    harga:10000,
+    img:"image/Balado 1.jpg"
+  },
+  {
+    id:4, kat:"pisang", tag:"PISANG",
+    nama:"Keripik Pisang Keju",
+    desc:"Taburan bumbu keju gurih yang bikin nagih di setiap gigitan.",
+    harga:10000,
+    img:"image/Keju.jpg"
+  },
+  {
+    id:5, kat:"pisang", tag:"PISANG",
+    nama:"Keripik Pisang Jagung Bakar",
+    desc:"Aroma jagung bakar gurih & smoky, varian spesial yang unik!",
+    harga:10000,
+    img:"image/jagung bakar 1.jpg"
+  },
+  {
+    id:8, kat:"tahu", tag:"TAHU",
+    nama:"Tahu Krispy Balado",
+    desc:"Bumbu balado khas dengan rasa pedas manis seimbang.",
+    harga:10000,
+    img:"image/Balado.jpg"
+  },
+  {
+    id:9, kat:"tahu", tag:"TAHU",
+    nama:"Tahu Krispy Jagung Bakar",
+    desc:"Gurih jagung bakar melimpah, favorit anak-anak dan remaja.",
+    harga:10000,
+    img:"image/jagung bakar.jpg"
+  }
+];
+
+let cart = [];
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+
+/* ====== RENDER PRODUK DENGAN GAMBAR ====== */
+function render(kat="semua"){
+  const list = kat==="semua" ? produk : produk.filter(p=>p.kat===kat);
+  document.getElementById("gridProduk").innerHTML = list.map(p=>`
+    <div class="card">
+      <span class="tag">${p.tag}</span>
+      <div class="img-wrap">
+        <img src="${p.img}" alt="${p.nama}" loading="lazy"
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22><rect fill=%22%23FFE082%22 width=%22400%22 height=%22300%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 font-size=%2260%22>🍌</text></svg>'">
+      </div>
+      <h3>${p.nama}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="harga">${rp(p.harga)}<small>per kemasan</small></div>
+      <button class="add" onclick="tambah(${p.id})">+ Keranjang</button>
+    </div>`).join("");
+}
+render();
+
+document.querySelectorAll(".tab").forEach(t=>{
+  t.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    t.classList.add("active");
+    render(t.dataset.kat);
+  };
+});
+
+/* ====== KERANJANG DENGAN GAMBAR ====== */
+function tambah(id){
+  const p = produk.find(x=>x.id===id);
+  const ada = cart.find(x=>x.id===id);
+  ada ? ada.qty++ : cart.push({...p, qty:1});
+  updateCart();
+  toast(`<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white' width='20' height='20'><path d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/></svg>" alt="Check"> ${p.nama} ditambahkan!`);
+}
+function ubah(id, d){
+  const i = cart.findIndex(x=>x.id===id);
+  cart[i].qty += d;
+  if(cart[i].qty <= 0) cart.splice(i,1);
+  updateCart();
+}
+function updateCart(){
+  const body = document.getElementById("cartBody");
+  const jml = cart.reduce((a,b)=>a+b.qty,0);
+  const tot = cart.reduce((a,b)=>a+b.qty*b.harga,0);
+  document.getElementById("cartCount").textContent = jml;
+  document.getElementById("cartTotal").textContent = rp(tot);
+  body.innerHTML = cart.length ? cart.map(c=>`
+    <div class="item">
+      <div class="ie">
+        <img src="${c.img}" alt="${c.nama}"
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 50 50%22><rect fill=%22%23FFE082%22 width=%2250%22 height=%2250%22/><text x=%2250%25%22 y=%2255%25%22 text-anchor=%22middle%22 font-size=%2220%22>🍌</text></svg>'">
+      </div>
+      <div class="info"><h5>${c.nama}</h5><p>${rp(c.harga*c.qty)}</p></div>
+      <div class="qty">
+        <button onclick="ubah(${c.id},-1)">−</button>
+        <span>${c.qty}</span>
+        <button onclick="ubah(${c.id},1)">+</button>
+      </div>
+    </div>`).join("")
+    : `<div class="empty"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23795548'><path d='M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z'/></svg>" alt="Empty Cart">Keranjang masih kosong.<br>Yuk pilih camilan favoritmu!</div>`;
+}
+updateCart();
+
+function bukaCart(){document.getElementById("cartPanel").classList.add("show");document.getElementById("overlay").classList.add("show");}
+function tutupCart(){document.getElementById("cartPanel").classList.remove("show");document.getElementById("overlay").classList.remove("show");}
+
+/* ====== CHECKOUT WHATSAPP ====== */
+function checkout(){
+  if(!cart.length){ toast(`<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white' width='20' height='20'><path d='M11 15h2v2h-2zm0-8h2v6h-2zm.99-5C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z'/></svg>" alt="Info"> Keranjang masih kosong`); return; }
+  let t = "Halo, saya ingin memesan:%0A%0A";
+  cart.forEach((c,i)=>{ t += `${i+1}. ${c.nama} — ${c.qty} x ${rp(c.harga)} = ${rp(c.qty*c.harga)}%0A`; });
+  t += `%0A*Total: ${rp(cart.reduce((a,b)=>a+b.qty*b.harga,0))}*%0A%0ANama:%0AAlamat:%0AMetode pembayaran:`;
+  window.open(`https://wa.me/${NO_WA}?text=${t}`,"_blank");
+}
+function chatLangsung(e){
+  e.preventDefault();
+  window.open(`https://wa.me/${NO_WA}?text=${encodeURIComponent("Halo, saya ingin bertanya tentang Keripik Pisang & Tahu Krispy Aneka Rasa")}`,"_blank");
+}
+
+/* ====== UTILITAS ====== */
+function toggleMenu(){document.getElementById("navLinks").classList.toggle("active");}
+document.querySelectorAll(".nav-links a").forEach(a=>a.onclick=()=>document.getElementById("navLinks").classList.remove("active"));
+let tmr;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.innerHTML = msg; t.classList.add("show");
+  clearTimeout(tmr); tmr = setTimeout(()=>t.classList.remove("show"),2200);
+}
+window.addEventListener("scroll",()=>{
+  document.querySelector("nav").style.boxShadow = window.scrollY>50
+    ? "0 4px 28px rgba(255,193,7,.35)" : "0 2px 20px rgba(255,193,7,.25)";
+});
+</script>
+</body>
+</html>
